@@ -572,12 +572,10 @@
     <header class="hero-header">
       <div class="brand-row">
         <div class="logo-box" id="logoBox">
-          <img
-            id="brandLogoImg"
-            src="assets/logo-emblem.jpg"
-            alt="Логотип АУРУМ СТИЛЬ"
-            onerror="if (!this.dataset.second) { this.dataset.second = '1'; this.src = 'assets/logo.jpg'; } else { renderFallbackEmblem(); }"
-          />
+          <svg viewBox="0 0 120 120" width="68" height="68" role="img" aria-label="Логотип АУРУМ СТИЛЬ">
+            <path d="M60 14 C54 24, 44 26, 36 22 C44 30, 42 42, 28 46 C18 49, 14 58, 22 66 C28 58, 38 60, 40 70 C30 72, 24 82, 32 90 C38 82, 48 84, 52 94 L68 94 C72 84, 82 82, 88 90 C96 82, 90 72, 80 70 C82 60, 92 58, 98 66 C106 58, 102 49, 92 46 C78 42, 76 30, 84 22 C76 26, 66 24, 60 14 Z" fill="none" stroke="#e5c158" stroke-width="2.4" stroke-linejoin="round"></path>
+            <text x="60" y="73" text-anchor="middle" fill="#f0d27a" font-family="Cormorant Garamond, Georgia, serif" font-size="44" font-weight="700">A</text>
+          </svg>
         </div>
         <div class="brand-title-wrap">
           <div class="brand-eyebrow">Новая коллекция</div>
@@ -664,18 +662,6 @@
     if (tg) {
       tg.ready();
       tg.expand();
-    }
-
-    function renderFallbackEmblem() {
-      const box = document.getElementById("logoBox");
-      if (!box) return;
-      box.innerHTML = `
-        <svg viewBox="0 0 120 120" width="68" height="68" aria-label="Логотип АУРУМ СТИЛЬ">
-          <path d="M60 14 C54 24, 44 26, 36 22 C44 30, 42 42, 28 46 C18 49, 14 58, 22 66 C28 58, 38 60, 40 70 C30 72, 24 82, 32 90 C38 82, 48 84, 52 94 L68 94 C72 84, 82 82, 88 90 C96 82, 90 72, 80 70 C82 60, 92 58, 98 66 C106 58, 102 49, 92 46 C78 42, 76 30, 84 22 C76 26, 66 24, 60 14 Z"
-                fill="none" stroke="#e5c158" stroke-width="2.4" stroke-linejoin="round"/>
-          <text x="60" y="73" text-anchor="middle" fill="#f0d27a" font-family="Cormorant Garamond, Georgia, serif" font-size="44" font-weight="700">A</text>
-        </svg>
-      `;
     }
 
     const CATEGORIES_BY_GENDER = {
