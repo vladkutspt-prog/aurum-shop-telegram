@@ -7,19 +7,19 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-obsidian: #070708;
-      --bg-elevated: #0f0e11;
-      --bg-card: #141216;
-      --gold-light: #f0d27a;
-      --gold-main: #d4af37;
-      --gold-deep: #8f6d1b;
-      --text-main: #f6f2e9;
-      --text-muted: #b5aa92;
-      --border-gold: rgba(212, 175, 55, 0.32);
-      --border-gold-strong: rgba(240, 210, 122, 0.68);
+      --bg-page: #f6f2e8;
+      --bg-surface: #fffdf9;
+      --bg-soft: #efe9d8;
+      --gold-bright: #d4af37;
+      --gold-rich: #b38728;
+      --gold-deep: #856014;
+      --ink-main: #231f1a;
+      --ink-muted: #6c6355;
+      --line-gold: rgba(179, 135, 40, 0.34);
+      --line-gold-strong: rgba(179, 135, 40, 0.65);
     }
 
     * {
@@ -30,9 +30,9 @@
 
     body {
       background:
-        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
-        var(--bg-obsidian);
-      color: var(--text-main);
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 58%),
+        var(--bg-page);
+      color: var(--ink-main);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       min-height: 100vh;
       padding-bottom: 96px;
@@ -45,37 +45,15 @@
       padding: 18px 16px 32px;
     }
 
-    /* Аристократичная шапка с логотипом */
+    /* Светлая шапка с золотыми акцентами и логотипом */
     .hero-header {
       position: relative;
-      border: 1px solid var(--border-gold);
+      border: 1px solid var(--line-gold-strong);
       border-radius: 18px;
       padding: 20px 18px;
-      background:
-        linear-gradient(145deg, rgba(212, 175, 55, 0.09), rgba(15, 14, 17, 0.95) 45%, rgba(7, 7, 8, 0.98));
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(240, 210, 122, 0.08);
+      background: linear-gradient(145deg, #fffdf9 0%, #faf5e8 65%, #f2e8cf 100%);
+      box-shadow: 0 10px 28px rgba(133, 96, 20, 0.09);
       margin-bottom: 18px;
-      overflow: hidden;
-    }
-
-    .hero-header::before {
-      content: "✦";
-      position: absolute;
-      top: 10px;
-      left: 14px;
-      color: var(--gold-main);
-      opacity: 0.55;
-      font-size: 13px;
-    }
-
-    .hero-header::after {
-      content: "✦";
-      position: absolute;
-      top: 10px;
-      right: 14px;
-      color: var(--gold-main);
-      opacity: 0.55;
-      font-size: 13px;
     }
 
     .brand-row {
@@ -86,23 +64,24 @@
     }
 
     .logo-box {
-      width: 78px;
-      height: 78px;
-      border-radius: 14px;
-      border: 1px solid var(--border-gold-strong);
-      background: #050505;
+      width: 82px;
+      height: 82px;
+      border-radius: 16px;
+      border: 1px solid var(--line-gold-strong);
+      background: #141210;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.22);
+      box-shadow: 0 6px 18px rgba(133, 96, 20, 0.18);
     }
 
     .logo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .brand-title-wrap {
@@ -112,35 +91,33 @@
 
     .brand-eyebrow {
       font-size: 11px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold-light);
+      color: var(--gold-deep);
+      font-weight: 600;
       margin-bottom: 4px;
     }
 
     .brand-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 30px;
+      font-size: 31px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      background: linear-gradient(120deg, #bf953f, #fcf6ba, #aa771c);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: var(--gold-deep);
       line-height: 1.05;
     }
 
     .brand-subtitle {
-      font-size: 13px;
-      color: var(--text-muted);
+      font-size: 13.5px;
+      color: var(--ink-muted);
       margin-top: 6px;
     }
 
     .gold-divider {
       height: 1px;
       margin-top: 16px;
-      background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+      background: linear-gradient(90deg, transparent, var(--gold-rich), transparent);
       opacity: 0.55;
     }
 
@@ -155,62 +132,66 @@
     .gender-btn {
       padding: 11px 10px;
       border-radius: 12px;
-      border: 1px solid var(--border-gold);
-      background: var(--bg-card);
-      color: var(--text-main);
+      border: 1px solid var(--line-gold);
+      background: var(--bg-surface);
+      color: var(--ink-main);
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 18px;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .gender-btn:hover {
-      border-color: var(--gold-light);
+      border-color: var(--gold-rich);
+      background: var(--bg-soft);
     }
 
     .gender-btn.active {
-      background: linear-gradient(135deg, #d4af37, #9e761e);
-      color: #090807;
-      border-color: var(--gold-light);
-      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.28);
+      background: linear-gradient(135deg, #dfb84c, #b58829);
+      color: #fffdf9;
+      border-color: var(--gold-deep);
+      box-shadow: 0 6px 16px rgba(179, 135, 40, 0.25);
     }
 
     /* Панель поиска и фильтров */
     .filters-panel {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-gold);
+      background: var(--bg-surface);
+      border: 1px solid var(--line-gold);
       border-radius: 16px;
       padding: 14px;
       margin-bottom: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      box-shadow: 0 4px 16px rgba(133, 96, 20, 0.05);
     }
 
     .search-input {
       width: 100%;
       padding: 11px 14px;
       border-radius: 10px;
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      background: #09090b;
-      color: var(--text-main);
+      border: 1px solid var(--line-gold);
+      background: var(--bg-page);
+      color: var(--ink-main);
       font-size: 14px;
       outline: none;
     }
 
     .search-input:focus {
-      border-color: var(--gold-light);
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.16);
+      border-color: var(--gold-rich);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
     }
 
     .filter-group-label {
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: var(--text-muted);
+      color: var(--ink-muted);
       margin-bottom: 6px;
+      font-weight: 600;
     }
 
     .chips-row {
@@ -218,15 +199,14 @@
       gap: 7px;
       overflow-x: auto;
       padding-bottom: 4px;
-      scrollbar-width: thin;
     }
 
     .chip {
       padding: 7px 13px;
       border-radius: 999px;
-      border: 1px solid rgba(212, 175, 55, 0.26);
-      background: var(--bg-card);
-      color: var(--text-main);
+      border: 1px solid var(--line-gold);
+      background: var(--bg-page);
+      color: var(--ink-main);
       font-size: 12.5px;
       white-space: nowrap;
       cursor: pointer;
@@ -234,14 +214,14 @@
     }
 
     .chip:hover {
-      border-color: var(--gold-main);
+      border-color: var(--gold-rich);
     }
 
     .chip.active {
-      background: rgba(212, 175, 55, 0.18);
-      border-color: var(--gold-light);
-      color: var(--gold-light);
-      font-weight: 500;
+      background: rgba(212, 175, 55, 0.22);
+      border-color: var(--gold-rich);
+      color: var(--gold-deep);
+      font-weight: 600;
     }
 
     .meta-bar {
@@ -249,7 +229,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 12.5px;
-      color: var(--text-muted);
+      color: var(--ink-muted);
       margin-bottom: 12px;
       padding: 0 2px;
     }
@@ -257,8 +237,9 @@
     .reset-link {
       background: none;
       border: none;
-      color: var(--gold-light);
+      color: var(--gold-deep);
       font-size: 12.5px;
+      font-weight: 500;
       cursor: pointer;
       text-decoration: underline;
     }
@@ -277,23 +258,24 @@
     }
 
     .product-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
+      background: var(--bg-surface);
+      border: 1px solid var(--line-gold);
       border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 6px 20px rgba(133, 96, 20, 0.06);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .product-card:hover {
       transform: translateY(-2px);
-      border-color: var(--border-gold-strong);
+      border-color: var(--line-gold-strong);
     }
 
     .product-img-wrap {
       aspect-ratio: 4 / 5;
-      background: #0b0a0d;
+      background: var(--bg-soft);
       position: relative;
       overflow: hidden;
     }
@@ -309,13 +291,13 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(7, 7, 8, 0.82);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid var(--line-gold-strong);
+      color: var(--gold-deep);
       font-size: 11px;
-      padding: 4px 9px;
+      font-weight: 600;
+      padding: 4px 10px;
       border-radius: 999px;
-      backdrop-filter: blur(6px);
     }
 
     .product-body {
@@ -330,21 +312,22 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--gold-main);
+      color: var(--gold-deep);
+      font-weight: 600;
     }
 
     .product-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 21px;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.15;
-      color: var(--text-main);
+      color: var(--ink-main);
     }
 
     .product-price {
       font-size: 15px;
       font-weight: 600;
-      color: var(--gold-light);
+      color: var(--gold-deep);
     }
 
     .size-selector {
@@ -355,19 +338,19 @@
     }
 
     .size-pill {
-      padding: 4px 8px;
+      padding: 4px 9px;
       font-size: 11.5px;
       border-radius: 7px;
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      background: #0c0b0e;
-      color: var(--text-muted);
+      border: 1px solid var(--line-gold);
+      background: var(--bg-page);
+      color: var(--ink-muted);
       cursor: pointer;
     }
 
     .size-pill.selected {
-      background: var(--gold-main);
-      color: #090807;
-      border-color: var(--gold-light);
+      background: linear-gradient(135deg, #dfb84c, #b58829);
+      color: #fffdf9;
+      border-color: var(--gold-deep);
       font-weight: 600;
     }
 
@@ -376,27 +359,27 @@
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid var(--border-gold-strong);
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(143, 109, 27, 0.16));
-      color: var(--gold-light);
+      border: 1px solid var(--line-gold-strong);
+      background: linear-gradient(135deg, #dfb84c, #b58829);
+      color: #fffdf9;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: opacity 0.18s ease;
     }
 
     .add-btn:hover {
-      background: linear-gradient(135deg, #d4af37, #a87e22);
-      color: #090807;
+      opacity: 0.92;
     }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
       padding: 36px 18px;
-      border: 1px dashed var(--border-gold);
+      border: 1px dashed var(--line-gold-strong);
       border-radius: 16px;
-      color: var(--text-muted);
+      background: var(--bg-surface);
+      color: var(--ink-muted);
     }
 
     /* Плавающая панель корзины */
@@ -405,11 +388,12 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(12, 11, 14, 0.94);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-gold-strong);
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line-gold-strong);
       padding: 12px 16px;
       z-index: 30;
+      box-shadow: 0 -6px 24px rgba(133, 96, 20, 0.08);
     }
 
     .cart-bar-inner {
@@ -422,11 +406,12 @@
     }
 
     .cart-summary {
-      font-size: 13px;
+      font-size: 13.5px;
+      color: var(--ink-main);
     }
 
     .cart-summary strong {
-      color: var(--gold-light);
+      color: var(--gold-deep);
       font-size: 15px;
     }
 
@@ -434,8 +419,8 @@
       padding: 11px 18px;
       border-radius: 11px;
       border: none;
-      background: linear-gradient(135deg, #f0d27a, #c89d2c);
-      color: #090807;
+      background: linear-gradient(135deg, #dfb84c, #b58829);
+      color: #fffdf9;
       font-weight: 600;
       font-size: 13.5px;
       cursor: pointer;
@@ -450,7 +435,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(35, 31, 26, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
@@ -465,25 +450,26 @@
     .modal-card {
       width: 100%;
       max-width: 460px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-gold-strong);
+      background: var(--bg-surface);
+      border: 1px solid var(--line-gold-strong);
       border-radius: 18px;
       padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 20px 44px rgba(35, 31, 26, 0.25);
     }
 
     .modal-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 24px;
-      color: var(--gold-light);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--gold-deep);
       margin-bottom: 12px;
     }
 
     .cart-items-list {
       max-height: 210px;
       overflow-y: auto;
-      border-top: 1px solid rgba(212, 175, 55, 0.2);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      border-top: 1px solid var(--line-gold);
+      border-bottom: 1px solid var(--line-gold);
       padding: 10px 0;
       margin-bottom: 14px;
       display: flex;
@@ -500,9 +486,9 @@
     }
 
     .remove-btn {
-      background: none;
-      border: 1px solid rgba(240, 210, 122, 0.35);
-      color: var(--text-muted);
+      background: var(--bg-page);
+      border: 1px solid var(--line-gold);
+      color: var(--ink-muted);
       border-radius: 6px;
       padding: 2px 7px;
       cursor: pointer;
@@ -516,7 +502,7 @@
     .form-field label {
       display: block;
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--ink-muted);
       margin-bottom: 4px;
     }
 
@@ -524,9 +510,9 @@
       width: 100%;
       padding: 9px 11px;
       border-radius: 9px;
-      border: 1px solid var(--border-gold);
-      background: #09090b;
-      color: var(--text-main);
+      border: 1px solid var(--line-gold);
+      background: var(--bg-page);
+      color: var(--ink-main);
       font-size: 13.5px;
     }
 
@@ -540,9 +526,9 @@
       flex: 1;
       padding: 10px;
       border-radius: 10px;
-      border: 1px solid var(--border-gold);
-      background: transparent;
-      color: var(--text-main);
+      border: 1px solid var(--line-gold);
+      background: var(--bg-page);
+      color: var(--ink-main);
       cursor: pointer;
     }
 
@@ -551,8 +537,8 @@
       padding: 10px;
       border-radius: 10px;
       border: none;
-      background: linear-gradient(135deg, #f0d27a, #c89d2c);
-      color: #090807;
+      background: linear-gradient(135deg, #dfb84c, #b58829);
+      color: #fffdf9;
       font-weight: 600;
       cursor: pointer;
     }
@@ -562,15 +548,16 @@
       top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: #17141a;
-      border: 1px solid var(--gold-light);
-      color: var(--gold-light);
+      background: var(--bg-surface);
+      border: 1px solid var(--line-gold-strong);
+      color: var(--gold-deep);
+      font-weight: 500;
       padding: 10px 16px;
       border-radius: 12px;
       font-size: 13px;
       z-index: 60;
       display: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 8px 24px rgba(35, 31, 26, 0.16);
     }
 
     .toast.show {
@@ -584,13 +571,18 @@
   <div class="container">
     <header class="hero-header">
       <div class="brand-row">
-        <div class="logo-box">
-          <img src="assets/logo.jpg" alt="АУРУМ СТИЛЬ" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-family:Cormorant Garamond,serif;font-size:28px;color:#f0d27a;font-weight:700\'>A</span>';" />
+        <div class="logo-box" id="logoBox">
+          <img
+            id="brandLogoImg"
+            src="assets/logo-emblem.jpg"
+            alt="Логотип АУРУМ СТИЛЬ"
+            onerror="if (!this.dataset.second) { this.dataset.second = '1'; this.src = 'assets/logo.jpg'; } else { renderFallbackEmblem(); }"
+          />
         </div>
         <div class="brand-title-wrap">
-          <div class="brand-eyebrow">Дом моды &bull; Новая коллекция</div>
+          <div class="brand-eyebrow">Новая коллекция</div>
           <h1 class="brand-title">АУРУМ СТИЛЬ</h1>
-          <p class="brand-subtitle">Аристократичная верхняя одежда и образы с доставкой</p>
+          <p class="brand-subtitle">Одежда и образы с доставкой</p>
         </div>
       </div>
       <div class="gold-divider"></div>
@@ -674,7 +666,18 @@
       tg.expand();
     }
 
-    // Стандартные категории одежды для разделов Женщинам и Мужчинам
+    function renderFallbackEmblem() {
+      const box = document.getElementById("logoBox");
+      if (!box) return;
+      box.innerHTML = `
+        <svg viewBox="0 0 120 120" width="68" height="68" aria-label="Логотип АУРУМ СТИЛЬ">
+          <path d="M60 14 C54 24, 44 26, 36 22 C44 30, 42 42, 28 46 C18 49, 14 58, 22 66 C28 58, 38 60, 40 70 C30 72, 24 82, 32 90 C38 82, 48 84, 52 94 L68 94 C72 84, 82 82, 88 90 C96 82, 90 72, 80 70 C82 60, 92 58, 98 66 C106 58, 102 49, 92 46 C78 42, 76 30, 84 22 C76 26, 66 24, 60 14 Z"
+                fill="none" stroke="#e5c158" stroke-width="2.4" stroke-linejoin="round"/>
+          <text x="60" y="73" text-anchor="middle" fill="#f0d27a" font-family="Cormorant Garamond, Georgia, serif" font-size="44" font-weight="700">A</text>
+        </svg>
+      `;
+    }
+
     const CATEGORIES_BY_GENDER = {
       women: [
         { id: "all", label: "Все категории" },
@@ -712,7 +715,6 @@
 
     const SIZES = ["Все размеры", "XS", "S", "M", "L", "XL", "XXL"];
 
-    // Стартовые товары (если есть catalog.json, он автоматически дополнит/заменит список)
     const FALLBACK_PRODUCTS = [
       {
         id: "AUR-W-01",
@@ -724,7 +726,7 @@
         sizes: ["S", "M", "L", "XL"],
         badge: "Новинка",
         image: "assets/women/jackets/coat-hood-grey.png",
-        fallbackImage: "https://via.placeholder.com/600x750/141216/d4af37?text=AURUM+STYLE"
+        fallbackImage: "https://via.placeholder.com/600x750/efe9d8/856014?text=AURUM+STYLE"
       },
       {
         id: "AUR-W-02",
@@ -736,19 +738,19 @@
         sizes: ["XS", "S", "M", "L"],
         badge: "Хит",
         image: "assets/women/jackets/coat-beret-grey.png",
-        fallbackImage: "https://via.placeholder.com/600x750/141216/d4af37?text=AURUM+STYLE"
+        fallbackImage: "https://via.placeholder.com/600x750/efe9d8/856014?text=AURUM+STYLE"
       },
       {
         id: "AUR-M-01",
-        title: "Классическая мужская куртка Noir Gold",
+        title: "Классическая мужская куртка Champagne Gold",
         gender: "men",
         category: "jackets",
         categoryLabel: "Куртки",
         price: 21000,
         sizes: ["M", "L", "XL", "XXL"],
         badge: "Скоро",
-        image: "assets/men/jackets/jacket-noir.jpg",
-        fallbackImage: "https://via.placeholder.com/600x750/141216/d4af37?text=AURUM+MEN"
+        image: "assets/men/jackets/jacket-gold.jpg",
+        fallbackImage: "https://via.placeholder.com/600x750/efe9d8/856014?text=AURUM+MEN"
       }
     ];
 
@@ -978,12 +980,9 @@
           state.products = items;
           renderCatalog();
         }
-      } catch (_) {
-        // Работаем на встроенных товарах, если catalog.json ещё не создан
-      }
+      } catch (_) {}
     }
 
-    // События интерфейса
     document.querySelectorAll(".gender-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".gender-btn").forEach((b) => b.classList.remove("active"));
@@ -1041,7 +1040,6 @@
       showToast("Заказ оформлен! Мы свяжемся с вами в ближайшее время.");
     });
 
-    // Инициализация
     renderCategoryChips();
     renderSizeChips();
     renderCatalog();
