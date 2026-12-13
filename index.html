@@ -80,15 +80,8 @@
     .logo-box img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
-    }
-
-    .logo-box svg {
-      display: block;
-      width: 68px;
-      height: 68px;
-      flex: none;
     }
 
     .brand-title-wrap {
@@ -571,20 +564,6 @@
       display: block;
     }
 
-    .order-notice {
-      margin: 0 0 14px;
-      padding: 11px 14px;
-      border: 1px solid var(--line-gold);
-      border-radius: 12px;
-      background: rgba(212, 175, 55, 0.1);
-      color: var(--text-main);
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .order-notice[hidden] {
-      display: none;
-    }
   </style>
 </head>
 <body>
@@ -594,24 +573,16 @@
     <header class="hero-header">
       <div class="brand-row">
         <div class="logo-box" id="logoBox">
-          <svg viewBox="0 0 120 120" width="68" height="68" role="img" aria-label="Логотип АУРУМ СТИЛЬ">
-            <path d="M60 14 C54 24, 44 26, 36 22 C44 30, 42 42, 28 46 C18 49, 14 58, 22 66 C28 58, 38 60, 40 70 C30 72, 24 82, 32 90 C38 82, 48 84, 52 94 L68 94 C72 84, 82 82, 88 90 C96 82, 90 72, 80 70 C82 60, 92 58, 98 66 C106 58, 102 49, 92 46 C78 42, 76 30, 84 22 C76 26, 66 24, 60 14 Z" fill="none" stroke="#e5c158" stroke-width="2.4" stroke-linejoin="round"></path>
-            <text x="60" y="73" text-anchor="middle" fill="#f0d27a" font-family="Cormorant Garamond, Georgia, serif" font-size="44" font-weight="700">A</text>
-          </svg>
+          <img src="assets/logo.jpg" alt="Логотип АУРУМ СТИЛЬ" />
         </div>
         <div class="brand-title-wrap">
           <div class="brand-eyebrow">Новая коллекция</div>
           <h1 class="brand-title">АУРУМ СТИЛЬ</h1>
-          <p class="brand-subtitle">Одежда и образы с доставкой</p>
+          <p class="brand-subtitle">Заказы принимаются только через Telegram</p>
         </div>
       </div>
       <div class="gold-divider"></div>
     </header>
-
-    <p class="order-notice" id="orderNotice" role="status" aria-live="polite" hidden>
-      Оформить заказ можно только в Telegram. Откройте магазин через кнопку
-      «Открыть магазин АУРУМ СТИЛЬ» в боте.
-    </p>
 
     <!-- Раздел: Женщинам / Мужчинам -->
     <div class="gender-tabs" role="tablist">
@@ -690,8 +661,12 @@
       tg.ready();
       tg.expand();
     }
-    const canSubmitOrders = Boolean(tg && tg.initData && typeof tg.sendData === "function");
-    document.getElementById("orderNotice").hidden = canSubmitOrders;
+    const canSubmitOrders = Boolean(
+      tg &&
+      typeof tg.sendData === "function" &&
+      tg.platform &&
+      tg.platform !== "unknown"
+    );
 
     const CATEGORIES_BY_GENDER = {
       women: [
@@ -932,7 +907,7 @@
       const totalSum = state.cart.reduce((acc, item) => acc + item.price * item.qty, 0);
       document.getElementById("cartCount").textContent = totalQty;
       document.getElementById("cartTotal").textContent = formatPrice(totalSum);
-      document.getElementById("openCheckoutBtn").disabled = totalQty === 0 || !canSubmitOrders;
+      document.getElementById("openCheckoutBtn").disabled = totalQty === 0;
     }
 
     function openModal() {
