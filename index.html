@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>АУРУМ СТИЛЬ — Бутик одежды</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #070708;
+      --bg-elevated: #0f0e11;
+      --bg-card: #141216;
+      --gold-light: #f0d27a;
+      --gold-main: #d4af37;
+      --gold-deep: #8f6d1b;
+      --text-main: #f6f2e9;
+      --text-muted: #b5aa92;
+      --border-gold: rgba(212, 175, 55, 0.32);
+      --border-gold-strong: rgba(240, 210, 122, 0.68);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
+        var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 96px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+
+    /* Аристократичная шапка с логотипом */
+    .hero-header {
+      position: relative;
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 20px 18px;
+      background:
+        linear-gradient(145deg, rgba(212, 175, 55, 0.09), rgba(15, 14, 17, 0.95) 45%, rgba(7, 7, 8, 0.98));
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(240, 210, 122, 0.08);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .hero-header::before {
+      content: "✦";
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      color: var(--gold-main);
+      opacity: 0.55;
+      font-size: 13px;
+    }
+
+    .hero-header::after {
+      content: "✦";
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      color: var(--gold-main);
+      opacity: 0.55;
+      font-size: 13px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 14px;
+      border: 1px solid var(--border-gold-strong);
+      background: #050505;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.22);
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title-wrap {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(120deg, #bf953f, #fcf6ba, #aa771c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.05;
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .gold-divider {
+      height: 1px;
+      margin-top: 16px;
+      background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+      opacity: 0.55;
+    }
+
+    /* Переключатель пола: Женщинам / Мужчинам */
+    .gender-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .gender-btn {
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .gender-btn:hover {
+      border-color: var(--gold-light);
+    }
+
+    .gender-btn.active {
+      background: linear-gradient(135deg, #d4af37, #9e761e);
+      color: #090807;
+      border-color: var(--gold-light);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.28);
+    }
+
+    /* Панель поиска и фильтров */
+    .filters-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: #09090b;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.16);
+    }
+
+    .filter-group-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .chips-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 12.5px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--gold-main);
+    }
+
+    .chip.active {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--gold-light);
+      font-size: 12.5px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Сетка товаров */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-gold-strong);
+    }
+
+    .product-img-wrap {
+      aspect-ratio: 4 / 5;
+      background: #0b0a0d;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(7, 7, 8, 0.82);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .product-body {
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-main);
+    }
+
+    .product-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text-main);
+    }
+
+    .product-price {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .size-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .size-pill {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      border-radius: 7px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: #0c0b0e;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .size-pill.selected {
+      background: var(--gold-main);
+      color: #090807;
+      border-color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .add-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold-strong);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(143, 109, 27, 0.16));
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .add-btn:hover {
+      background: linear-gradient(135deg, #d4af37, #a87e22);
+      color: #090807;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 18px;
+      border: 1px dashed var(--border-gold);
+      border-radius: 16px;
+      color: var(--text-muted);
+    }
+
+    /* Плавающая панель корзины */
+    .cart-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(12, 11, 14, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-gold-strong);
+      padding: 12px 16px;
+      z-index: 30;
+    }
+
+    .cart-bar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cart-summary {
+      font-size: 13px;
+    }
+
+    .cart-summary strong {
+      color: var(--gold-light);
+      font-size: 15px;
+    }
+
+    .checkout-btn {
+      padding: 11px 18px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, #f0d27a, #c89d2c);
+      color: #090807;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .checkout-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Модалка оформления заказа */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold-strong);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .cart-items-list {
+      max-height: 210px;
+      overflow-y: auto;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 10px 0;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .remove-btn {
+      background: none;
+      border: 1px solid rgba(240, 210, 122, 0.35);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 2px 7px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    .form-field {
+      margin-bottom: 11px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-field input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-gold);
+      background: #09090b;
+      color: var(--text-main);
+      font-size: 13.5px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: transparent;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      flex: 2;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #f0d27a, #c89d2c);
+      color: #090807;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #17141a;
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <div class="container">
+    <header class="hero-header">
+      <div class="brand-row">
+        <div class="logo-box">
+          <img src="assets/logo.jpg" alt="АУРУМ СТИЛЬ" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-family:Cormorant Garamond,serif;font-size:28px;color:#f0d27a;font-weight:700\'>A</span>';" />
+        </div>
+        <div class="brand-title-wrap">
+          <div class="brand-eyebrow">Дом моды &bull; Новая коллекция</div>
+          <h1 class="brand-title">АУРУМ СТИЛЬ</h1>
+          <p class="brand-subtitle">Аристократичная верхняя одежда и образы с доставкой</p>
+        </div>
+      </div>
+      <div class="gold-divider"></div>
+    </header>
+
+    <!-- Раздел: Женщинам / Мужчинам -->
+    <div class="gender-tabs" role="tablist">
+      <button class="gender-btn active" data-gender="women">Женщинам</button>
+      <button class="gender-btn" data-gender="men">Мужчинам</button>
+      <button class="gender-btn" data-gender="all">Вся коллекция</button>
+    </div>
+
+    <!-- Поиск, категории и размеры -->
+    <section class="filters-panel">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Поиск по названию, категории или артикулу (например: куртка, пуховик, пальто)..."
+      />
+
+      <div>
+        <div class="filter-group-label">Категория</div>
+        <div class="chips-row" id="categoryChips"></div>
+      </div>
+
+      <div>
+        <div class="filter-group-label">Размер</div>
+        <div class="chips-row" id="sizeChips"></div>
+      </div>
+    </section>
+
+    <div class="meta-bar">
+      <span id="resultsCount">Найдено моделей: 0</span>
+      <button class="reset-link" id="resetFiltersBtn">Сбросить фильтры</button>
+    </div>
+
+    <main class="catalog-grid" id="catalogGrid"></main>
+  </div>
+
+  <!-- Нижняя панель корзины -->
+  <div class="cart-bar">
+    <div class="cart-bar-inner">
+      <div class="cart-summary">
+        В корзине: <strong id="cartCount">0</strong> шт. &middot; <strong id="cartTotal">0 ₽</strong>
+      </div>
+      <button class="checkout-btn" id="openCheckoutBtn" disabled>Оформить заказ</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно заказа -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-card">
+      <h2 class="modal-title">Оформление заказа</h2>
+      <div class="cart-items-list" id="modalCartList"></div>
+
+      <div class="form-field">
+        <label for="customerName">Имя и фамилия</label>
+        <input type="text" id="customerName" placeholder="Например, Анна Соколова" />
+      </div>
+      <div class="form-field">
+        <label for="customerPhone">Телефон или @username в Telegram</label>
+        <input type="text" id="customerPhone" placeholder="+7 999 000-00-00 или @username" />
+      </div>
+      <div class="form-field">
+        <label for="customerAddress">Город и адрес доставки</label>
+        <input type="text" id="customerAddress" placeholder="Город, улица, пункт выдачи или адрес" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" id="closeModalBtn">Назад</button>
+        <button class="btn-primary" id="submitOrderBtn">Подтвердить заказ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    // Стандартные категории одежды для разделов Женщинам и Мужчинам
+    const CATEGORIES_BY_GENDER = {
+      women: [
+        { id: "all", label: "Все категории" },
+        { id: "jackets", label: "Куртки и пуховики" },
+        { id: "coats", label: "Пальто" },
+        { id: "dresses", label: "Платья" },
+        { id: "suits", label: "Костюмы" },
+        { id: "tops", label: "Блузы и трикотаж" },
+        { id: "bottoms", label: "Брюки и юбки" },
+        { id: "shoes", label: "Обувь" },
+        { id: "accessories", label: "Аксессуары" }
+      ],
+      men: [
+        { id: "all", label: "Все категории" },
+        { id: "jackets", label: "Куртки" },
+        { id: "coats", label: "Пальто" },
+        { id: "suits", label: "Костюмы и пиджаки" },
+        { id: "shirts", label: "Рубашки и трикотаж" },
+        { id: "bottoms", label: "Брюки и джинсы" },
+        { id: "shoes", label: "Обувь" },
+        { id: "accessories", label: "Аксессуары" }
+      ],
+      all: [
+        { id: "all", label: "Все категории" },
+        { id: "jackets", label: "Куртки и пуховики" },
+        { id: "coats", label: "Пальто" },
+        { id: "dresses", label: "Платья" },
+        { id: "suits", label: "Костюмы" },
+        { id: "tops", label: "Верх / Рубашки" },
+        { id: "bottoms", label: "Брюки и юбки" },
+        { id: "shoes", label: "Обувь" },
+        { id: "accessories", label: "Аксессуары" }
+      ]
+    };
+
+    const SIZES = ["Все размеры", "XS", "S", "M", "L", "XL", "XXL"];
+
+    // Стартовые товары (если есть catalog.json, он автоматически дополнит/заменит список)
+    const FALLBACK_PRODUCTS = [
+      {
+        id: "AUR-W-01",
+        title: "Стёганый пуховик с капюшоном «Альпы»",
+        gender: "women",
+        category: "jackets",
+        categoryLabel: "Куртки и пуховики",
+        price: 18900,
+        sizes: ["S", "M", "L", "XL"],
+        badge: "Новинка",
+        image: "assets/women/jackets/coat-hood-grey.png",
+        fallbackImage: "https://via.placeholder.com/600x750/141216/d4af37?text=AURUM+STYLE"
+      },
+      {
+        id: "AUR-W-02",
+        title: "Зимний пуховик-миди с воротником-стойкой",
+        gender: "women",
+        category: "jackets",
+        categoryLabel: "Куртки и пуховики",
+        price: 17500,
+        sizes: ["XS", "S", "M", "L"],
+        badge: "Хит",
+        image: "assets/women/jackets/coat-beret-grey.png",
+        fallbackImage: "https://via.placeholder.com/600x750/141216/d4af37?text=AURUM+STYLE"
+      },
+      {
+        id: "AUR-M-01",
+        title: "Классическая мужская куртка Noir Gold",
+        gender: "men",
+        category: "jackets",
+        categoryLabel: "Куртки",
+        price: 21000,
+        sizes: ["M", "L", "XL", "XXL"],
+        badge: "Скоро",
+        image: "assets/men/jackets/jacket-noir.jpg",
+        fallbackImage: "https://via.placeholder.com/600x750/141216/d4af37?text=AURUM+MEN"
+      }
+    ];
+
+    let state = {
+      products: [...FALLBACK_PRODUCTS],
+      gender: "women",
+      category: "all",
+      size: "Все размеры",
+      search: "",
+      selectedSizesByProduct: {},
+      cart: []
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function formatPrice(value) {
+      return Number(value || 0).toLocaleString("ru-RU") + " ₽";
+    }
+
+    function renderCategoryChips() {
+      const container = document.getElementById("categoryChips");
+      const list = CATEGORIES_BY_GENDER[state.gender] || CATEGORIES_BY_GENDER.all;
+      if (!list.some((c) => c.id === state.category)) {
+        state.category = "all";
+      }
+
+      container.innerHTML = list
+        .map(
+          (cat) =>
+            `<button class="chip ${state.category === cat.id ? "active" : ""}" data-cat="${cat.id}">${cat.label}</button>`
+        )
+        .join("");
+
+      container.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          renderCategoryChips();
+          renderCatalog();
+        });
+      });
+    }
+
+    function renderSizeChips() {
+      const container = document.getElementById("sizeChips");
+      container.innerHTML = SIZES.map(
+        (sz) =>
+          `<button class="chip ${state.size === sz ? "active" : ""}" data-size="${sz}">${sz}</button>`
+      ).join("");
+
+      container.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.size = btn.dataset.size;
+          renderSizeChips();
+          renderCatalog();
+        });
+      });
+    }
+
+    function getFilteredProducts() {
+      const q = state.search.trim().toLowerCase();
+      return state.products.filter((item) => {
+        if (state.gender !== "all" && item.gender !== state.gender) return false;
+        if (state.category !== "all" && item.category !== state.category) return false;
+        if (state.size !== "Все размеры" && !(item.sizes || []).includes(state.size)) return false;
+        if (q) {
+          const haystack = `${item.title} ${item.id} ${item.categoryLabel || item.category}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const items = getFilteredProducts();
+      document.getElementById("resultsCount").textContent = `Найдено моделей: ${items.length}`;
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty-state">По выбранным параметрам товары не найдены. Попробуйте изменить категорию, размер или запрос.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items
+        .map((item) => {
+          const availableSizes = item.sizes && item.sizes.length ? item.sizes : ["M"];
+          const currentSize = state.selectedSizesByProduct[item.id] || availableSizes[0];
+          state.selectedSizesByProduct[item.id] = currentSize;
+
+          const sizeButtons = availableSizes
+            .map(
+              (sz) =>
+                `<button type="button" class="size-pill ${currentSize === sz ? "selected" : ""}" data-pid="${item.id}" data-sz="${sz}">${sz}</button>`
+            )
+            .join("");
+
+          const genderLabel = item.gender === "women" ? "Женщинам" : item.gender === "men" ? "Мужчинам" : "Унисекс";
+
+          return `
+            <article class="product-card">
+              <div class="product-img-wrap">
+                ${item.badge ? `<span class="product-badge">${item.badge}</span>` : ""}
+                <img
+                  src="${item.image}"
+                  alt="${item.title}"
+                  loading="lazy"
+                  onerror="if (this.dataset.fb !== '1') { this.dataset.fb = '1'; this.src = '${item.fallbackImage || ''}'; }"
+                />
+              </div>
+              <div class="product-body">
+                <div class="product-cat">${genderLabel} &bull; ${item.categoryLabel || item.category}</div>
+                <h2 class="product-title">${item.title}</h2>
+                <div class="product-price">${formatPrice(item.price)}</div>
+                <div class="size-selector">${sizeButtons}</div>
+                <button type="button" class="add-btn" data-add="${item.id}">В корзину</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll(".size-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const pid = pill.dataset.pid;
+          state.selectedSizesByProduct[pid] = pill.dataset.sz;
+          renderCatalog();
+        });
+      });
+
+      grid.querySelectorAll(".add-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pid = btn.dataset.add;
+          const product = state.products.find((p) => p.id === pid);
+          if (!product) return;
+          const chosenSize = state.selectedSizesByProduct[pid] || (product.sizes && product.sizes[0]) || "M";
+          addToCart(product, chosenSize);
+        });
+      });
+    }
+
+    function addToCart(product, size) {
+      const existing = state.cart.find((c) => c.id === product.id && c.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          size,
+          qty: 1
+        });
+      }
+      updateCartUI();
+      showToast(`Добавлено: ${product.title} (${size})`);
+    }
+
+    function updateCartUI() {
+      const totalQty = state.cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalSum = state.cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("cartTotal").textContent = formatPrice(totalSum);
+      document.getElementById("openCheckoutBtn").disabled = totalQty === 0;
+    }
+
+    function openModal() {
+      const list = document.getElementById("modalCartList");
+      if (!state.cart.length) return;
+
+      list.innerHTML = state.cart
+        .map(
+          (c, idx) => `
+            <div class="cart-item-row">
+              <span><strong>${c.title}</strong> (${c.size}) &times; ${c.qty}</span>
+              <span>
+                ${formatPrice(c.price * c.qty)}
+                <button type="button" class="remove-btn" data-idx="${idx}">✕</button>
+              </span>
+            </div>
+          `
+        )
+        .join("");
+
+      list.querySelectorAll(".remove-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const i = Number(b.dataset.idx);
+          state.cart.splice(i, 1);
+          updateCartUI();
+          if (!state.cart.length) {
+            closeModal();
+          } else {
+            openModal();
+          }
+        });
+      });
+
+      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        const u = tg.initDataUnsafe.user;
+        const nameInput = document.getElementById("customerName");
+        const contactInput = document.getElementById("customerPhone");
+        if (!nameInput.value) {
+          nameInput.value = [u.first_name, u.last_name].filter(Boolean).join(" ");
+        }
+        if (!contactInput.value && u.username) {
+          contactInput.value = "@" + u.username;
+        }
+      }
+
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    async function loadExternalCatalog() {
+      try {
+        const res = await fetch("catalog.json?v=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : data.products;
+        if (Array.isArray(items) && items.length > 0) {
+          state.products = items;
+          renderCatalog();
+        }
+      } catch (_) {
+        // Работаем на встроенных товарах, если catalog.json ещё не создан
+      }
+    }
+
+    // События интерфейса
+    document.querySelectorAll(".gender-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".gender-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.gender = btn.dataset.gender;
+        state.category = "all";
+        renderCategoryChips();
+        renderCatalog();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      state.category = "all";
+      state.size = "Все размеры";
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      renderCategoryChips();
+      renderSizeChips();
+      renderCatalog();
+    });
+
+    document.getElementById("openCheckoutBtn").addEventListener("click", openModal);
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+
+    document.getElementById("submitOrderBtn").addEventListener("click", () => {
+      const name = document.getElementById("customerName").value.trim();
+      const contact = document.getElementById("customerPhone").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+
+      if (!name || !contact || !address) {
+        showToast("Заполните имя, контакт и адрес доставки");
+        return;
+      }
+
+      const orderPayload = {
+        brand: "АУРУМ СТИЛЬ",
+        customer: { name, contact, address },
+        items: state.cart,
+        total: state.cart.reduce((acc, item) => acc + item.price * item.qty, 0),
+        createdAt: new Date().toISOString()
+      };
+
+      if (tg && typeof tg.sendData === "function") {
+        tg.sendData(JSON.stringify(orderPayload));
+      }
+
+      state.cart = [];
+      updateCartUI();
+      closeModal();
+      showToast("Заказ оформлен! Мы свяжемся с вами в ближайшее время.");
+    });
+
+    // Инициализация
+    renderCategoryChips();
+    renderSizeChips();
+    renderCatalog();
+    updateCartUI();
+    loadExternalCatalog();
+  </script>
+</body>
+</html>

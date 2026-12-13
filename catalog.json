@@ -1,0 +1,26 @@
+{
+  "products": [
+    {
+      "id": "AUR-W-01",
+      "title": "Стёганый пуховик с капюшоном «Альпы»",
+      "gender": "women",
+      "category": "jackets",
+      "categoryLabel": "Куртки и пуховики",
+      "price": 18900,
+      "sizes": ["S", "M", "L", "XL"],
+      "badge": "Новинка",
+      "image": "assets/women/jackets/coat-hood-grey.png"
+    },
+    {
+      "id": "AUR-W-02",
+      "title": "Зимний пуховик-миди с воротником-стойкой",
+      "gender": "women",
+      "category": "jackets",
+      "categoryLabel": "Куртки и пуховики",
+      "price": 17500,
+      "sizes": ["XS", "S", "M", "L"],
+      "badge": "Хит",
+      "image": "assets/women/jackets/coat-beret-grey.png"
+    }
+  ]
+}
