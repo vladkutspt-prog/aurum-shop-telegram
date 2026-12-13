@@ -563,6 +563,21 @@
     .toast.show {
       display: block;
     }
+
+    .order-notice {
+      margin: 0 0 14px;
+      padding: 11px 14px;
+      border: 1px solid var(--line-gold);
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--text-main);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .order-notice[hidden] {
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -585,6 +600,11 @@
       </div>
       <div class="gold-divider"></div>
     </header>
+
+    <p class="order-notice" id="orderNotice" role="status" aria-live="polite" hidden>
+      Оформить заказ можно только в Telegram. Откройте магазин через кнопку
+      «Открыть магазин АУРУМ СТИЛЬ» в боте.
+    </p>
 
     <!-- Раздел: Женщинам / Мужчинам -->
     <div class="gender-tabs" role="tablist">
@@ -663,6 +683,8 @@
       tg.ready();
       tg.expand();
     }
+    const canSubmitOrders = Boolean(tg && tg.initData && typeof tg.sendData === "function");
+    document.getElementById("orderNotice").hidden = canSubmitOrders;
 
     const CATEGORIES_BY_GENDER = {
       women: [
@@ -903,10 +925,15 @@
       const totalSum = state.cart.reduce((acc, item) => acc + item.price * item.qty, 0);
       document.getElementById("cartCount").textContent = totalQty;
       document.getElementById("cartTotal").textContent = formatPrice(totalSum);
-      document.getElementById("openCheckoutBtn").disabled = totalQty === 0;
+      document.getElementById("openCheckoutBtn").disabled = totalQty === 0 || !canSubmitOrders;
     }
 
     function openModal() {
+      if (!canSubmitOrders) {
+        showToast("Оформить заказ можно только в Telegram");
+        return;
+      }
+
       const list = document.getElementById("modalCartList");
       if (!state.cart.length) return;
 
@@ -999,6 +1026,11 @@
     document.getElementById("closeModalBtn").addEventListener("click", closeModal);
 
     document.getElementById("submitOrderBtn").addEventListener("click", () => {
+      if (!canSubmitOrders) {
+        showToast("Оформить заказ можно только в Telegram");
+        return;
+      }
+
       const name = document.getElementById("customerName").value.trim();
       const contact = document.getElementById("customerPhone").value.trim();
       const address = document.getElementById("customerAddress").value.trim();
@@ -1016,9 +1048,7 @@
         createdAt: new Date().toISOString()
       };
 
-      if (tg && typeof tg.sendData === "function") {
-        tg.sendData(JSON.stringify(orderPayload));
-      }
+      tg.sendData(JSON.stringify(orderPayload));
 
       state.cart = [];
       updateCartUI();
