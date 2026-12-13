@@ -564,6 +564,13 @@
       display: block;
     }
 
+    .toast a {
+      color: var(--gold-deep);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
   </style>
 </head>
 <body>
@@ -759,11 +766,38 @@
       cart: []
     };
 
+    let toastTimeout;
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2600);
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function showTelegramOrderToast() {
+      const el = document.getElementById("toast");
+      el.replaceChildren(document.createTextNode("Оформить заказ можно только в Telegram: "));
+
+      [
+        ["https://t.me/AurumBrdBot", "https://t.me/AurumBrdBot"],
+        ["https://t.me/AurumBrdBot/AurumBrd", "https://t.me/AurumBrdBot/AurumBrd"]
+      ].forEach(([url, label], index) => {
+        if (index > 0) {
+          el.append(document.createTextNode(" · "));
+        }
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = label;
+        el.append(link);
+      });
+
+      el.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove("show"), 10000);
     }
 
     function formatPrice(value) {
@@ -917,7 +951,7 @@
 
     function openModal() {
       if (!canSubmitOrders) {
-        showToast("Оформить заказ можно только в Telegram");
+        showTelegramOrderToast();
         return;
       }
 
@@ -1014,7 +1048,7 @@
 
     document.getElementById("submitOrderBtn").addEventListener("click", () => {
       if (!canSubmitOrders) {
-        showToast("Оформить заказ можно только в Telegram");
+        showTelegramOrderToast();
         return;
       }
 
