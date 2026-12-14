@@ -55,6 +55,11 @@ class StorefrontSeoTests(unittest.TestCase):
         self.assertIn('src="assets/qr/site.svg"', html)
         self.assertIn("https://is.gd/ySpUnz", html)
 
+    def test_homepage_has_click_to_call_store_contact(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="tel:+79900096010"', html)
+        self.assertIn("+7 990 009-60-10", html)
+
     def test_brand_mark_and_favicon_use_the_square_and_compass_emblem(self):
         logo = ROOT / "assets" / "logo.svg"
         favicon = ROOT / "favicon.svg"
