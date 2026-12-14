@@ -1,13 +1,38 @@
 {
   "products": [
     {
+      "id": "AUR-003",
+      "article": "AUR-003",
+      "title": "Новый товар — AUR-003 — Куртки и пуховики — 10 000 ₽",
+      "gender": "women",
+      "category": "jackets",
+      "categoryLabel": "Куртки и пуховики",
+      "price": 10000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "badge": "Новинка",
+      "image": "assets/women/jackets/aurum_1797232801828_1.png",
+      "gallery": [
+        "assets/women/jackets/aurum_1797232801828_1.png"
+      ]
+    },
+    {
       "id": "AUR-W-01",
       "title": "Стёганый пуховик с капюшоном «Альпы»",
       "gender": "women",
       "category": "jackets",
       "categoryLabel": "Куртки и пуховики",
       "price": 18900,
-      "sizes": ["S", "M", "L", "XL"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "badge": "Новинка",
       "image": "assets/women/jackets/coat-hood-grey.png"
     },
@@ -18,7 +43,12 @@
       "category": "jackets",
       "categoryLabel": "Куртки и пуховики",
       "price": 17500,
-      "sizes": ["XS", "S", "M", "L"],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
       "badge": "Хит",
       "image": "assets/women/jackets/coat-beret-grey.png"
     }
