@@ -15,6 +15,10 @@ class StorefrontSeoTests(unittest.TestCase):
             f'<link rel="canonical" href="{BASE_URL}">',
             "og:title",
             "ClothingStore",
+            "Бердянск",
+            "Москва",
+            "Яна",
+            '"telephone": "+79900096010"',
         ):
             with self.subTest(value=value):
                 self.assertIn(value, html)
@@ -59,6 +63,22 @@ class StorefrontSeoTests(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="tel:+79900096010"', html)
         self.assertIn("+7 990 009-60-10", html)
+        self.assertIn("Яна:", html)
+
+    def test_promo_banner_is_text_only_and_order_explanation_is_compact(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="promoBanner"', html)
+        self.assertIn('banner.textContent = promo.text.trim()', html)
+        self.assertIn('fetch("promo.json?v=" + Date.now()', html)
+        self.assertIn("expiresAt <= Date.now()", html)
+        self.assertIn("Number.isFinite(expiresAt)", html)
+        self.assertIn("Заявка не подтверждает заказ", html)
+        self.assertIn("Это заявка: заказ оформляется после согласования условий", html)
+        self.assertIn(">политика</a>", html)
+        self.assertNotIn(
+            "Заказ и обязанность его оплатить возникают только после согласования",
+            html,
+        )
 
     def test_original_brand_logo_is_reused_as_favicon(self):
         logo = ROOT / "assets" / "logo.jpg"

@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="АУРУМ СТИЛЬ — каталог женской и мужской одежды. Посмотрите актуальные модели, размеры и цены; отправьте заявку, чтобы уточнить наличие и условия заказа.">
+  <meta name="description" content="АУРУМ СТИЛЬ — магазин женской и мужской одежды в Бердянске. Каталог моделей, размеров и цен; доставка в Москву и по России. Заказы: Яна, +7 990 009-60-10.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://vladkutspt-prog.github.io/aurum-shop-telegram/">
   <link rel="icon" href="favicon.png" type="image/png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="АУРУМ СТИЛЬ — каталог одежды">
-  <meta property="og:description" content="Женская и мужская одежда. Каталог моделей, размеров и цен; наличие и условия заказа уточняются по заявке.">
+  <meta property="og:title" content="АУРУМ СТИЛЬ — магазин одежды в Бердянске, доставка в Москву">
+  <meta property="og:description" content="Женская и мужская одежда, доставка в Москву и по России. Заказы: Яна, +7 990 009-60-10.">
   <meta property="og:url" content="https://vladkutspt-prog.github.io/aurum-shop-telegram/">
-  <title>АУРУМ СТИЛЬ — Бутик одежды</title>
+  <title>АУРУМ СТИЛЬ — магазин одежды в Бердянске, доставка в Москву</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,7 +23,20 @@
     "@type": "ClothingStore",
     "name": "АУРУМ СТИЛЬ",
     "url": "https://vladkutspt-prog.github.io/aurum-shop-telegram/",
-    "description": "Каталог женской и мужской одежды с оформлением заявки через Telegram."
+    "description": "Магазин женской и мужской одежды в Бердянске с доставкой в Москву и по России.",
+    "telephone": "+79900096010",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+79900096010",
+      "contactType": "sales",
+      "name": "Яна",
+      "availableLanguage": ["Russian"]
+    },
+    "areaServed": [
+      {"@type": "City", "name": "Бердянск"},
+      {"@type": "City", "name": "Москва"},
+      {"@type": "Country", "name": "Россия"}
+    ]
   }
   </script>
   <style>
@@ -53,8 +66,34 @@
       color: var(--ink-main);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       min-height: 100vh;
-      padding-bottom: 96px;
+      padding-bottom: 116px;
       -webkit-font-smoothing: antialiased;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .promo-banner {
+      max-width: 920px;
+      margin: 14px auto 0;
+      padding: 12px 16px;
+      border: 1px solid var(--gold-rich);
+      border-radius: 12px;
+      background: linear-gradient(120deg, #fff8df, #f3e5b7);
+      color: var(--ink-main);
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      box-shadow: 0 5px 16px rgba(133, 96, 20, 0.1);
+    }
+
+    @media (max-width: 560px) {
+      .promo-banner {
+        margin: 10px 12px 0;
+        font-size: 13px;
+      }
     }
 
     .container {
@@ -486,6 +525,15 @@
       gap: 12px;
     }
 
+    .cart-confirmation-hint {
+      max-width: 920px;
+      margin: 6px auto 0;
+      color: var(--ink-muted);
+      font-size: 10px;
+      line-height: 1.3;
+      text-align: center;
+    }
+
     .cart-summary {
       font-size: 13.5px;
       color: var(--ink-main);
@@ -688,6 +736,13 @@
       color: var(--gold-deep);
     }
 
+    .order-status-hint {
+      margin: 0 0 10px;
+      color: var(--ink-muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
     .captcha-question {
       display: block;
       margin-bottom: 5px;
@@ -699,6 +754,7 @@
 </head>
 <body>
   <div class="toast" id="toast"></div>
+  <aside class="promo-banner" id="promoBanner" aria-live="polite" hidden></aside>
 
   <div class="container">
     <header class="hero-header">
@@ -707,7 +763,7 @@
           <img src="assets/logo.jpg" alt="Логотип АУРУМ СТИЛЬ: золотая буква А и название на чёрном фоне" />
         </div>
         <div class="brand-title-wrap">
-          <div class="brand-eyebrow">Новая коллекция</div>
+          <div class="brand-eyebrow">Магазин одежды · Бердянск</div>
           <h1 class="brand-title">АУРУМ СТИЛЬ</h1>
           <p class="brand-subtitle">
             Заказы принимаются только через Telegram:
@@ -715,8 +771,9 @@
             ·
             <a href="https://t.me/AurumBrdBot/AurumBrd" target="_blank" rel="noopener noreferrer">открыть магазин</a>
             ·
-            звонок:
-            <a href="tel:+79900096010" aria-label="Позвонить в АУРУМ СТИЛЬ по номеру +7 990 009-60-10">+7 990 009-60-10</a>
+            Яна:
+            <a href="tel:+79900096010" aria-label="Позвонить Яне по номеру +7 990 009-60-10">+7 990 009-60-10</a>
+            · доставка в Москву и по России
           </p>
         </div>
         <aside class="site-share" aria-label="QR-код и короткая ссылка на сайт">
@@ -783,6 +840,7 @@
       </div>
       <button class="checkout-btn" id="openCheckoutBtn" disabled>Оформить заказ</button>
     </div>
+    <p class="cart-confirmation-hint">Заявка не подтверждает заказ — наличие, итоговую цену и доставку согласуете с Яной.</p>
   </div>
 
   <!-- Модальное окно заказа -->
@@ -807,14 +865,14 @@
         <label for="customerAddress">Город и адрес доставки</label>
         <input type="text" id="customerAddress" placeholder="Город, улица, пункт выдачи или адрес" />
       </div>
-      <p>Заявка нужна для проверки наличия и расчёта доставки. Заказ и обязанность его оплатить возникают только после согласования итоговых условий с продавцом и вашего отдельного подтверждения.</p>
+      <p class="order-status-hint">Это заявка: заказ оформляется после согласования условий с Яной и вашего подтверждения.</p>
       <div class="form-field">
         <label class="captcha-question" id="captchaQuestion" for="captchaAnswer">Проверка</label>
         <input type="number" id="captchaAnswer" inputmode="numeric" min="0" max="18" placeholder="Ответ" />
       </div>
       <label class="privacy-consent">
         <input type="checkbox" id="privacyConsent" />
-        <span>Я даю согласие на обработку персональных данных, указанных в заявке, для её рассмотрения и оформления заказа в соответствии с <a href="privacy.html" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</a>. <a href="terms.html" target="_blank" rel="noopener noreferrer">Условия заказа</a>.</span>
+        <span>Согласен(на) на обработку данных: <a href="privacy.html" target="_blank" rel="noopener noreferrer">политика</a>; <a href="terms.html" target="_blank" rel="noopener noreferrer">условия заказа</a>.</span>
       </label>
 
       <div class="modal-actions">
@@ -1235,6 +1293,29 @@
       } catch (_) {}
     }
 
+    async function loadPromoBanner() {
+      const banner = document.getElementById("promoBanner");
+      try {
+        const response = await fetch("promo.json?v=" + Date.now(), { cache: "no-store" });
+        if (response.status === 404) return;
+        if (!response.ok) throw new Error(`Promo request failed: ${response.status}`);
+        const promo = await response.json();
+        const expiresAt = Date.parse(promo.expiresAt || "");
+        if (
+          typeof promo.text !== "string" ||
+          !promo.text.trim() ||
+          !Number.isFinite(expiresAt) ||
+          expiresAt <= Date.now()
+        ) {
+          return;
+        }
+        banner.textContent = promo.text.trim();
+        banner.hidden = false;
+      } catch (error) {
+        console.error("Could not load the current promotion banner.", error);
+      }
+    }
+
     document.querySelectorAll(".gender-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".gender-btn").forEach((b) => b.classList.remove("active"));
@@ -1313,6 +1394,7 @@
     renderCatalog();
     updateCartUI();
     loadExternalCatalog();
+    loadPromoBanner();
   </script>
 </body>
 </html>
