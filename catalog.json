@@ -22,6 +22,7 @@
     },
     {
       "id": "AUR-W-01",
+      "article": "AUR-001",
       "title": "Стёганый пуховик с капюшоном «Альпы»",
       "gender": "women",
       "category": "jackets",
@@ -38,6 +39,7 @@
     },
     {
       "id": "AUR-W-02",
+      "article": "AUR-002",
       "title": "Зимний пуховик-миди с воротником-стойкой",
       "gender": "women",
       "category": "jackets",
