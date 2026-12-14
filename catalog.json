@@ -9,10 +9,8 @@
       "categoryLabel": "Куртки и пуховики",
       "price": 10000,
       "sizes": [
-        "S",
-        "M",
         "L",
-        "XL"
+        "XXL"
       ],
       "badge": "Новинка",
       "image": "assets/women/jackets/aurum_1797232801828_1.png",
