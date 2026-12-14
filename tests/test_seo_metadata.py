@@ -60,32 +60,21 @@ class StorefrontSeoTests(unittest.TestCase):
         self.assertIn('href="tel:+79900096010"', html)
         self.assertIn("+7 990 009-60-10", html)
 
-    def test_brand_mark_and_favicon_use_the_square_and_compass_emblem(self):
-        logo = ROOT / "assets" / "logo.svg"
-        favicon = ROOT / "favicon.svg"
+    def test_original_brand_logo_is_reused_as_favicon(self):
+        logo = ROOT / "assets" / "logo.jpg"
+        favicon = ROOT / "favicon.png"
         self.assertTrue(logo.is_file())
         self.assertTrue(favicon.is_file())
-        for path in (logo, favicon):
-            with self.subTest(asset=path.name):
-                svg = ET.parse(path).getroot()
-                self.assertEqual(svg.tag, "{http://www.w3.org/2000/svg}svg")
-                paths = " ".join(
-                    element.attrib.get("d", "")
-                    for element in svg.findall(
-                        ".//{http://www.w3.org/2000/svg}path"
-                    )
-                ).lower()
-                self.assertIn("a", paths)
-                self.assertRegex(paths, r"v(?:15h28v37|31h50v71)")
+        self.assertEqual(favicon.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
         for filename in ("index.html", "privacy.html", "terms.html"):
             with self.subTest(page=filename):
                 html = (ROOT / filename).read_text(encoding="utf-8")
                 self.assertIn(
-                    '<link rel="icon" href="favicon.svg" type="image/svg+xml">',
+                    '<link rel="icon" href="favicon.png" type="image/png">',
                     html,
                 )
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('src="assets/logo.svg"', homepage)
+        self.assertIn('src="assets/logo.jpg"', homepage)
 
 
 if __name__ == "__main__":
