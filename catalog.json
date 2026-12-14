@@ -1,25 +1,6 @@
 {
   "products": [
     {
-      "id": "AUR-004",
-      "article": "AUR-004",
-      "title": "Новый товар — AUR-004 — Куртки и пуховики — 5 000 ₽",
-      "gender": "women",
-      "category": "jackets",
-      "categoryLabel": "Куртки и пуховики",
-      "price": 5000,
-      "sizes": [
-        "S",
-        "L",
-        "XXL"
-      ],
-      "badge": "Новинка",
-      "image": "assets/women/jackets/aurum_1797237961273_1.png",
-      "gallery": [
-        "assets/women/jackets/aurum_1797237961273_1.png"
-      ]
-    },
-    {
       "id": "AUR-003",
       "article": "AUR-003",
       "title": "Новый товар — AUR-003 — Куртки и пуховики — 10 000 ₽",
