@@ -78,6 +78,47 @@
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .site-share {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border: 1px solid var(--line-gold);
+      border-radius: 12px;
+      background: rgba(255, 253, 249, 0.82);
+      flex: 0 0 auto;
+    }
+
+    .site-qr {
+      display: block;
+      width: 76px;
+      height: 76px;
+      padding: 4px;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .site-qr img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .site-share-copy {
+      display: grid;
+      gap: 5px;
+      max-width: 130px;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .site-share-copy a {
+      color: var(--gold-deep);
+      font-weight: 600;
+      overflow-wrap: anywhere;
     }
 
     .logo-box {
@@ -269,6 +310,19 @@
     }
 
     @media (max-width: 560px) {
+      .site-share {
+        width: 100%;
+      }
+
+      .site-qr {
+        width: 66px;
+        height: 66px;
+      }
+
+      .site-share-copy {
+        max-width: none;
+      }
+
       .catalog-grid {
         grid-template-columns: 1fr;
       }
@@ -661,7 +715,16 @@
             <a href="https://t.me/AurumBrdBot/AurumBrd" target="_blank" rel="noopener noreferrer">открыть магазин</a>
           </p>
         </div>
-      </div>
+        <aside class="site-share" aria-label="QR-код и короткая ссылка на сайт">
+          <a class="site-qr" href="assets/qr/site.svg" target="_blank" rel="noopener noreferrer">
+            <img src="assets/qr/site.svg" alt="QR-код для открытия сайта АУРУМ СТИЛЬ" />
+          </a>
+          <div class="site-share-copy">
+            <span>Откройте сайт на другом устройстве</span>
+            <a href="https://is.gd/ySpUnz" target="_blank" rel="noopener noreferrer">Короткая ссылка: is.gd/ySpUnz</a>
+          </div>
+        </aside>
+        </div>
       <div class="gold-divider"></div>
     </header>
 

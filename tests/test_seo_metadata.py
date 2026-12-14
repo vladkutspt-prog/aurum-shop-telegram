@@ -48,6 +48,13 @@ class StorefrontSeoTests(unittest.TestCase):
         self.assertIn(".site-footer {", html)
         self.assertIn("display: none;", html)
 
+    def test_homepage_displays_its_qr_and_short_link(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        qr = ROOT / "assets" / "qr" / "site.svg"
+        self.assertTrue(qr.is_file())
+        self.assertIn('src="assets/qr/site.svg"', html)
+        self.assertIn("https://is.gd/ySpUnz", html)
+
 
 if __name__ == "__main__":
     unittest.main()
