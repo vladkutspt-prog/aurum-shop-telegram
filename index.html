@@ -580,6 +580,41 @@
       text-underline-offset: 2px;
     }
 
+    .site-footer {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 16px 112px;
+      color: var(--ink-muted);
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .site-footer a {
+      color: var(--gold-deep);
+      text-underline-offset: 2px;
+    }
+
+    .privacy-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 12px 0;
+      color: var(--ink-muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .privacy-consent input {
+      margin-top: 3px;
+      accent-color: var(--gold-rich);
+      flex: 0 0 auto;
+    }
+
+    .privacy-consent a {
+      color: var(--gold-deep);
+    }
+
   </style>
 </head>
 <body>
@@ -611,6 +646,12 @@
       <button class="gender-btn" data-gender="men">Мужчинам</button>
       <button class="gender-btn" data-gender="all">Вся коллекция</button>
     </div>
+
+    <footer class="site-footer">
+      <div>© 2026 АУРУМ СТИЛЬ. Все права защищены.</div>
+      <div><a href="privacy.html">Политика конфиденциальности</a> · <a href="terms.html">Условия использования</a></div>
+      <div>Витрина не сохраняет заказы в собственной базе. Данные заказа передаются в Telegram-бот продавца.</div>
+    </footer>
 
     <!-- Поиск, категории и размеры -->
     <section class="filters-panel">
@@ -672,6 +713,10 @@
         <label for="customerAddress">Город и адрес доставки</label>
         <input type="text" id="customerAddress" placeholder="Город, улица, пункт выдачи или адрес" />
       </div>
+      <label class="privacy-consent">
+        <input type="checkbox" id="privacyConsent" />
+        <span>Согласен(на) на передачу данных для оформления заказа в Telegram-бот и ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a> и <a href="terms.html" target="_blank" rel="noopener noreferrer">условиями использования</a>.</span>
+      </label>
 
       <div class="modal-actions">
         <button class="btn-secondary" id="closeModalBtn">Назад</button>
@@ -1075,9 +1120,14 @@
       const name = document.getElementById("customerName").value.trim();
       const contact = document.getElementById("customerPhone").value.trim();
       const address = document.getElementById("customerAddress").value.trim();
+      const privacyConsent = document.getElementById("privacyConsent").checked;
 
       if (!name || !contact || !address) {
         showToast("Заполните имя, контакт и адрес доставки");
+        return;
+      }
+      if (!privacyConsent) {
+        showToast("Для передачи заказа подтвердите согласие с политикой конфиденциальности");
         return;
       }
 
@@ -1095,7 +1145,7 @@
       state.cart = [];
       updateCartUI();
       closeModal();
-      showToast("Заказ оформлен! Мы свяжемся с вами в ближайшее время.");
+      showToast("Заявка отправлена продавцу в Telegram. Мы свяжемся с вами.");
     });
 
     renderCategoryChips();
