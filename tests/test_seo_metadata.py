@@ -63,7 +63,8 @@ class StorefrontSeoTests(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="tel:+79900096010"', html)
         self.assertIn("+7 990 009-60-10", html)
-        self.assertIn("Яна:", html)
+        self.assertIn("Позвонить Яне: +7 990 009-60-10", html)
+        self.assertIn('class="call-contact-link"', html)
 
     def test_promo_banner_is_text_only_and_order_explanation_is_compact(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -72,13 +73,17 @@ class StorefrontSeoTests(unittest.TestCase):
         self.assertIn('fetch("promo.json?v=" + Date.now()', html)
         self.assertIn("expiresAt <= Date.now()", html)
         self.assertIn("Number.isFinite(expiresAt)", html)
-        self.assertIn("Заявка не подтверждает заказ", html)
-        self.assertIn("Это заявка: заказ оформляется после согласования условий", html)
-        self.assertIn(">политика</a>", html)
-        self.assertNotIn(
-            "Заказ и обязанность его оплатить возникают только после согласования",
+        self.assertIn("Заявка нужна для проверки наличия и расчёта доставки.", html)
+        self.assertIn(
+            "Заказ и обязанность его оплатить возникают только после согласования "
+            "итоговых условий с продавцом и вашего отдельного подтверждения.",
             html,
         )
+        self.assertIn("cart-confirmation-hint-icon", html)
+        self.assertIn("Это заявка: заказ оформляется после согласования условий", html)
+        self.assertIn("для рассмотрения заявки и оформления заказа", html)
+        self.assertIn("Политикой обработки персональных данных", html)
+        self.assertIn(">Условия заказа</a>", html)
 
     def test_original_brand_logo_is_reused_as_favicon(self):
         logo = ROOT / "assets" / "logo.jpg"
