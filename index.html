@@ -904,6 +904,34 @@
       return Number(value || 0).toLocaleString("ru-RU") + " ₽";
     }
 
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function getSafeCatalogImageUrl(value) {
+      const path = String(value ?? "").trim();
+      if (
+        path.startsWith("assets/") &&
+        !path.split("/").some((part) => part === "." || part === "..")
+      ) {
+        return path;
+      }
+
+      try {
+        const url = new URL(path);
+        if (url.protocol === "https:" && url.hostname === "via.placeholder.com") {
+          return url.href;
+        }
+      } catch (_) {}
+      return "";
+    }
+
     function renderCategoryChips() {
       const container = document.getElementById("categoryChips");
       const list = CATEGORIES_BY_GENDER[state.gender] || CATEGORIES_BY_GENDER.all;
@@ -977,35 +1005,50 @@
             .map(
               (sz) => {
                 const isAvailable = availableSizes.includes(sz);
-                return `<button type="button" class="size-pill ${currentSize === sz && isAvailable ? "selected" : ""}" data-pid="${item.id}" data-sz="${sz}" ${isAvailable ? "" : "disabled"}${isAvailable ? "" : ' aria-label="' + sz + ', недоступен" title="Недоступен"'}>${sz}</button>`;
+                return `<button type="button" class="size-pill ${currentSize === sz && isAvailable ? "selected" : ""}" data-pid="${escapeHtml(item.id)}" data-sz="${sz}" ${isAvailable ? "" : "disabled"}${isAvailable ? "" : ' aria-label="' + sz + ', недоступен" title="Недоступен"'}>${sz}</button>`;
               }
             )
             .join("");
 
           const genderLabel = item.gender === "women" ? "Женщинам" : item.gender === "men" ? "Мужчинам" : "Унисекс";
+          const imageUrl = getSafeCatalogImageUrl(item.image);
+          const fallbackImageUrl = getSafeCatalogImageUrl(item.fallbackImage);
 
           return `
             <article class="product-card">
               <div class="product-img-wrap">
-                ${item.badge ? `<span class="product-badge">${item.badge}</span>` : ""}
+                ${item.badge ? `<span class="product-badge">${escapeHtml(item.badge)}</span>` : ""}
                 <img
-                  src="${item.image}"
-                  alt="${item.title}"
+                  class="catalog-product-image"
+                  src="${escapeHtml(imageUrl)}"
+                  data-fallback="${escapeHtml(fallbackImageUrl)}"
+                  alt="${escapeHtml(item.title)}"
                   loading="lazy"
-                  onerror="if (this.dataset.fb !== '1') { this.dataset.fb = '1'; this.src = '${item.fallbackImage || ''}'; }"
                 />
               </div>
               <div class="product-body">
-                <div class="product-cat">${genderLabel} &bull; ${item.categoryLabel || item.category}</div>
-                <h2 class="product-title">${item.title}</h2>
+                <div class="product-cat">${genderLabel} &bull; ${escapeHtml(item.categoryLabel || item.category)}</div>
+                <h2 class="product-title">${escapeHtml(item.title)}</h2>
                 <div class="product-price">${formatPrice(item.price)}</div>
                 <div class="size-selector">${sizeButtons}</div>
-                <button type="button" class="add-btn" data-add="${item.id}">В корзину</button>
+                <button type="button" class="add-btn" data-add="${escapeHtml(item.id)}">В корзину</button>
               </div>
             </article>
           `;
         })
         .join("");
+
+      grid.querySelectorAll(".catalog-product-image").forEach((img) => {
+        img.addEventListener("error", () => {
+          const fallback = img.dataset.fallback;
+          if (fallback && img.dataset.fallbackTried !== "true") {
+            img.dataset.fallbackTried = "true";
+            img.src = fallback;
+          } else {
+            img.removeAttribute("src");
+          }
+        });
+      });
 
       grid.querySelectorAll(".size-pill").forEach((pill) => {
         pill.addEventListener("click", () => {
@@ -1065,7 +1108,7 @@
         .map(
           (c, idx) => `
             <div class="cart-item-row">
-              <span><strong>${c.title}</strong> (${c.size}) &times; ${c.qty}</span>
+              <span><strong>${escapeHtml(c.title)}</strong> (${escapeHtml(c.size)}) &times; ${escapeHtml(c.qty)}</span>
               <span>
                 ${formatPrice(c.price * c.qty)}
                 <button type="button" class="remove-btn" data-idx="${idx}">✕</button>
