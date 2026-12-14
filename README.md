@@ -11,8 +11,9 @@ catalog.json
 privacy.html
 terms.html
 LICENSE
+favicon.svg
 assets/
-  logo.jpg
+  logo.svg
   women/
     jackets/
     coats/
@@ -33,7 +34,8 @@ assets/
 ```
 
 Фотографии двух женских моделей находятся в `assets/women/jackets/`.
-Логотип находится в `assets/logo.jpg`.
+Золотой знак циркуля и наугольника находится в `assets/logo.svg`; `favicon.svg`
+используется как иконка во вкладке браузера.
 
 ## Запуск локально
 
