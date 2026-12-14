@@ -354,6 +354,15 @@
       font-weight: 600;
     }
 
+    .size-pill:disabled {
+      background: #e8e4dc;
+      border-color: #d3cec4;
+      color: #a7a196;
+      cursor: not-allowed;
+      opacity: 0.7;
+      text-decoration: line-through;
+    }
+
     .add-btn {
       margin-top: auto;
       width: 100%;
@@ -648,6 +657,10 @@
       <div class="cart-items-list" id="modalCartList"></div>
 
       <div class="form-field">
+        <label for="customerArticle">Артикул товара</label>
+        <input type="text" id="customerArticle" readonly aria-readonly="true" />
+      </div>
+      <div class="form-field">
         <label for="customerName">Имя и фамилия</label>
         <input type="text" id="customerName" placeholder="Например, Анна Соколова" />
       </div>
@@ -715,7 +728,7 @@
       ]
     };
 
-    const SIZES = ["Все размеры", "XS", "S", "M", "L", "XL", "XXL"];
+    const SIZES = ["Все размеры", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "Универсальный"];
 
     const FALLBACK_PRODUCTS = [
       {
@@ -873,10 +886,12 @@
           const currentSize = state.selectedSizesByProduct[item.id] || availableSizes[0];
           state.selectedSizesByProduct[item.id] = currentSize;
 
-          const sizeButtons = availableSizes
+          const sizeButtons = SIZES.slice(1)
             .map(
-              (sz) =>
-                `<button type="button" class="size-pill ${currentSize === sz ? "selected" : ""}" data-pid="${item.id}" data-sz="${sz}">${sz}</button>`
+              (sz) => {
+                const isAvailable = availableSizes.includes(sz);
+                return `<button type="button" class="size-pill ${currentSize === sz && isAvailable ? "selected" : ""}" data-pid="${item.id}" data-sz="${sz}" ${isAvailable ? "" : "disabled"}${isAvailable ? "" : ' aria-label="' + sz + ', недоступен" title="Недоступен"'}>${sz}</button>`;
+              }
             )
             .join("");
 
@@ -931,6 +946,7 @@
       } else {
         state.cart.push({
           id: product.id,
+          article: product.article || product.id,
           title: product.title,
           price: product.price,
           size,
@@ -984,6 +1000,10 @@
           }
         });
       });
+
+      document.getElementById("customerArticle").value = [
+        ...new Set(state.cart.map((item) => item.article || item.id))
+      ].join(", ");
 
       if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
         const u = tg.initDataUnsafe.user;
@@ -1063,6 +1083,7 @@
 
       const orderPayload = {
         brand: "АУРУМ СТИЛЬ",
+        article: [...new Set(state.cart.map((item) => item.article || item.id))].join(", "),
         customer: { name, contact, address },
         items: state.cart,
         total: state.cart.reduce((acc, item) => acc + item.price * item.qty, 0),
