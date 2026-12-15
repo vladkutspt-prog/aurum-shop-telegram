@@ -63,7 +63,7 @@ class StorefrontSeoTests(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="tel:+79900096010"', html)
         self.assertIn("+7 990 009-60-10", html)
-        self.assertIn("Позвонить Яне: +7 990 009-60-10", html)
+        self.assertIn("☎</span> Яна: +7 990 009-60-10", html)
         self.assertIn('class="call-contact-link"', html)
 
     def test_promo_banner_is_text_only_and_order_explanation_is_compact(self):
@@ -81,9 +81,13 @@ class StorefrontSeoTests(unittest.TestCase):
         )
         self.assertIn("cart-confirmation-hint-icon", html)
         self.assertIn("Это заявка: заказ оформляется после согласования условий", html)
-        self.assertIn("для рассмотрения заявки и оформления заказа", html)
-        self.assertIn("Политикой обработки персональных данных", html)
-        self.assertIn(">Условия заказа</a>", html)
+        consent = html.split('<label class="privacy-consent">', 1)[1].split("</label>", 1)[0]
+        self.assertIn(
+            "Согласен(на) на обработку персональных данных для рассмотрения "
+            "заявки и оформления заказа.",
+            consent,
+        )
+        self.assertNotIn("<a ", consent)
 
     def test_original_brand_logo_is_reused_as_favicon(self):
         logo = ROOT / "assets" / "logo.jpg"
